@@ -110,6 +110,37 @@ NEW=$(date +%Y%m%d%H%M)
 grep -rlE '(style\.css|script\.js)\?v=' --include=*.html . | xargs sed -i -E "s/(style\.css|script\.js)\?v=[0-9]+/\1?v=$NEW/g"
 ```
 
+## Hosting and domain setup (as of 2026-11-28)
+
+- **GitHub Pages:** deploy from branch `main`, folder `/ (root)`. Custom
+  domain **`www.eaheidelberg.de`** (stored in `CNAME`), "Enforce HTTPS" on.
+  GitHub redirects `eaheidelberg.de` → `www.eaheidelberg.de`, keeping the path.
+- **DNS for eaheidelberg.de is at GoDaddy:** 4 A records `@` →
+  `185.199.108–111.153`, 4 AAAA records `@` → `2606:50c0:8000–8003::153`,
+  CNAME `www` → `effective-altruism-heidelberg.github.io`, plus the TXT
+  record `_github-pages-challenge-Effective-Altruism-Heidelberg` (domain
+  verification). No email (MX) on this domain. Don't use GoDaddy's
+  "Forwarding": it locks the A records and drops URL paths.
+- **Domain verification must belong to the organization**
+  (github.com/organizations/Effective-Altruism-Heidelberg/settings/pages),
+  not to a user account such as `EAHeidelberg`. A domain verified by a user
+  account can only be used by that account's repos. This caused a stuck
+  "DNS Check in Progress" and "Site not found" during the migration.
+- **eaheidelberg.org** (IONOS, owned by a colleague) still points to GitHub's
+  IPs but is no longer configured here, so it shows GitHub's "Site not found".
+  To do: forward it at IONOS to `https://www.eaheidelberg.de`, ideally keeping
+  the path.
+- **Google Search Console** is set up for the domain, with `sitemap.xml`
+  submitted.
+- **Old Squarespace site:** archived in the
+  [old-squarespace-website](https://github.com/Effective-Altruism-Heidelberg/old-squarespace-website)
+  repo (viewable at effective-altruism-heidelberg.github.io/old-squarespace-website/,
+  all images in `images.zip` there). Its old paths redirect here via
+  `404.html` (see "Spin-off pages").
+- **After any domain change:** GitHub's CDN can keep serving a cached
+  "Site not found" for up to about an hour. Check with a private window
+  before assuming it's broken.
+
 ## Domain and link previews
 
 The group's QR codes and posters point to **https://www.eaheidelberg.de/**, so
