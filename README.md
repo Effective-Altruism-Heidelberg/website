@@ -9,6 +9,7 @@ Pages" once they do.
 index.html          language gate — redirects by browser language,
                      with manual EN/DE links as a fallback
 impressum.html       German legal notice (§5 DDG) + image credits
+robots.txt, sitemap.xml   for search engines (see "Domain and link previews")
 style.css            shared design system
 assets/              self-hosted fonts, images, logo (see "Assets" below)
 script.js             shared vanilla JS (nav, animations, interactive bits, events)
@@ -112,13 +113,20 @@ grep -rlE '(style\.css|script\.js)\?v=' --include=*.html . | xargs sed -i -E "s/
 ## Domain and link previews
 
 The group's QR codes and posters point to **https://www.eaheidelberg.de/**, so
-every page's `og:image` already uses the absolute URL
-`https://www.eaheidelberg.de/assets/img/og-image.jpg`. Link previews will work
-once this site is served from that domain. If the domain changes, update it in
-one go:
+every page's `og:image` uses the absolute URL
+`https://www.eaheidelberg.de/assets/img/og-image.jpg`.
+
+Each EN/DE page also has a `canonical` link, `og:url`, and `hreflang`
+alternates pointing to its counterpart in the other language (`x-default` is
+the root language gate, which has its own description and preview tags).
+`robots.txt` points search engines to `sitemap.xml`. **When adding a page:** add
+the same block (with the right URLs) to it and its translation, and add both
+URLs to `sitemap.xml`.
+
+If the domain ever changes, update all absolute URLs in one go:
 
 ```bash
-grep -rl 'www.eaheidelberg.de/assets' en de | xargs sed -i 's#https://www.eaheidelberg.de/#https://NEW-DOMAIN/#'
+grep -rl 'https://www.eaheidelberg.de/' --include=*.html --include=*.xml --include=*.txt . | xargs sed -i 's#https://www.eaheidelberg.de/#https://NEW-DOMAIN/#'
 ```
 
 ## Assets
