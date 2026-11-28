@@ -14,8 +14,8 @@ assets/              self-hosted fonts, images, logo (see "Assets" below)
 script.js             shared vanilla JS (nav, animations, interactive bits, events)
 data/events.json     all events (edited via Pages CMS, see below)
 .pages.yml           Pages CMS form definition for the events
-aisafety/            Safe AI Heidelberg (standalone page + past-events/), own aisafety.css
-democracy/           Initiative for Safeguarding Democracy (standalone page)
+aisafety/            redirect stubs to safeaiheidelberg.de (see "Spin-off pages")
+democracy/           redirect stub to safeguardingdemocracy.com
 en/                  index, what-is-ea, about, events, gallery, contact
 de/                  index, was-ist-ea, ueber-uns, veranstaltungen, galerie, kontakt
 ```
@@ -132,7 +132,6 @@ assets/photos/                                      own photos, intro talk May 2
 assets/banners/                                     past event banners, shown on the gallery page
 assets/qr/                                          Signal + WhatsApp group QR codes (contact page)
 assets/fonts/                                       Sora, Inter, Libre Baskerville, Almarai (OFL), Roboto Slab (Apache 2.0)
-assets/aisafety/                                    Safe AI Heidelberg wordmark + Alte Brücke photo (SSG / G. Bayerl)
 assets/illustrations/                               unDraw SVGs, recoloured to the site teal
 404.html                                            served by GitHub Pages for missing URLs
 ```
@@ -143,9 +142,14 @@ people should only go up with their consent.
 
 ## Spin-off pages: /aisafety and /democracy
 
-`aisafety/` (Safe AI Heidelberg, with `aisafety/past-events/`) and `democracy/`
-(Initiative for Safeguarding Democracy) are 1:1 ports of the pages that lived at
-the same paths on the old Squarespace site, so existing links keep working
-(GitHub Pages redirects `/aisafety` to `/aisafety/`). They intentionally keep
-their own look and don't use `style.css`. Their events are edited directly in
-the HTML (`<details>` blocks), not via `data/events.json`.
+Both spin-off groups have their own sites now, so these paths only redirect:
+
+- `/aisafety/...` → same path on https://safeaiheidelberg.de/ (e.g.
+  `/aisafety/past-events/` → `/past-events/`)
+- `/democracy/...` → https://www.safeguardingdemocracy.com/ (home page)
+
+Known pages have small stub `index.html` files (meta refresh + JS + canonical);
+any other path under these folders is caught by the script at the top of
+`404.html`. GitHub Pages can't send real 301s, so this is a browser-side
+redirect. The old full pages are in the git history (before the
+`redirect-spinoffs` change).
