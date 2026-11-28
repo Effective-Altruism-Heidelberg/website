@@ -6,6 +6,18 @@
 <title>Page not found / Seite nicht gefunden — EA Heidelberg</title>
 <meta name="robots" content="noindex">
 <script>
+  // The spin-off groups have their own domains now. Send any old link under
+  // /aisafety/... (same path) or /democracy/... (home page) there.
+  (function () {
+    var m = location.pathname.match(/^\/(?:website\/)?(aisafety|democracy)(\/.*)?$/i);
+    if (!m) return;
+    var target = m[1].toLowerCase() === "aisafety"
+      ? "https://safeaiheidelberg.de" + (m[2] || "/") + location.search + location.hash
+      : "https://www.safeguardingdemocracy.com/";
+    location.replace(target);
+  })();
+</script>
+<script>
   // GitHub Pages serves this file for any missing path, at any depth, so
   // relative links need a base. Project sites live under /<repo>/, custom
   // domains and <org>.github.io user sites live at /.
