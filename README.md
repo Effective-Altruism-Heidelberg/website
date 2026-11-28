@@ -148,7 +148,13 @@ Both spin-off groups have their own sites now, so these paths only redirect:
   `/aisafety/past-events/` → `/past-events/`)
 - `/democracy/...` → https://www.safeguardingdemocracy.com/ (home page)
 
-Known pages have small stub `index.html` files (meta refresh + JS + canonical);
+The same script also sends paths of the old (English) Squarespace site to the
+matching new pages: `/events`, `/events/…`, `/past-events` → `en/events.html`,
+`/about` → `en/about.html`, `/contact`, `/get-involved` → `en/contact.html`,
+`/intro-links` → `en/what-is-ea.html`, `/home` → `/`. The old site itself is
+archived on the `squarespace-archive` branch.
+
+Known spin-off pages have small stub `index.html` files (meta refresh + JS + canonical);
 any other path under these folders is caught by the script at the top of
 `404.html`. GitHub Pages can't send real 301s, so this is a browser-side
 redirect. The old full pages are in the git history (before the
