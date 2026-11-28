@@ -6,9 +6,22 @@
 <title>Page not found / Seite nicht gefunden — EA Heidelberg</title>
 <meta name="robots" content="noindex">
 <script>
-  // The spin-off groups have their own domains now. Send any old link under
-  // /aisafety/... (same path) or /democracy/... (home page) there.
+  // Old links. The spin-off groups have their own domains now: send
+  // /aisafety/... (same path) and /democracy/... (home page) there.
+  // Paths of the old Squarespace site (English) go to the matching new page.
   (function () {
+    var old = {
+      "home": "", "events": "en/events.html", "past-events": "en/events.html",
+      "about": "en/about.html", "contact": "en/contact.html",
+      "get-involved": "en/contact.html", "intro-links": "en/what-is-ea.html"
+    };
+    var path = location.pathname.replace(/^\/website\//, "/").toLowerCase()
+      .replace(/(\.html)?\/?$/, "");
+    var first = path.split("/")[1];
+    if (old.hasOwnProperty(first) && (first === "events" || path === "/" + first)) {
+      location.replace("/" + old[first]);
+      return;
+    }
     var m = location.pathname.match(/^\/(?:website\/)?(aisafety|democracy)(\/.*)?$/i);
     if (!m) return;
     var target = m[1].toLowerCase() === "aisafety"
