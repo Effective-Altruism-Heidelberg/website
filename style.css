@@ -185,6 +185,7 @@ p{margin:0 0 1rem}
 .event-grid{display:grid;gap:1rem}
 .event-card.is-past{opacity:.82}
 .event-stack{display:grid;gap:1rem;max-width:40rem;margin:0 auto}
+.event-stack[data-events="upcoming"]{max-width:58rem}
 .events-empty{text-align:center;color:var(--ink-soft);max-width:36rem;margin:0 auto}
 .event-grid>.events-empty{grid-column:1/-1}
 .events-none{
